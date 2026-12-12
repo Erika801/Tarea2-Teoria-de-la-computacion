@@ -1,0 +1,120 @@
+Primero vamos a convertir el autómata no determinista con transiciones vacías a un autómata determinista, usando el método de subconjuntos.
+\bigskip
+
+El alfabeto es:
+
+\[
+\Sigma = \{a,b,c\}
+\]
+
+\textbf{1. Cerraduras epsilon}
+
+Observando el autómata, desde el estado $p$ se puede llegar
+a $q$ y $r$ mediante transiciones $\varepsilon$.
+
+Por lo tanto:
+
+\[
+\varepsilon\text{-cl}(p)=\{p,q,r\}
+\]
+
+Para los otros estados:
+
+\[
+\varepsilon\text{-cl}(q)=\{q\}
+\]
+
+\[
+\varepsilon\text{-cl}(r)=\{r\}
+\]
+
+Como $p$ es el estado inicial, el estado inicial del AFD
+será:
+
+\[
+A=\{p,q,r\}
+\]
+
+\textbf{2. Construcción del AFD}
+
+Aplicando las transiciones para cada símbolo obtenemos:
+
+\[
+A=\{p,q,r\}
+\]
+
+\[
+B=\{q,r\}
+\]
+
+\[
+C=\{r\}
+\]
+
+\[
+D=\varnothing
+\]
+
+La tabla de transiciones queda:
+
+\[
+\begin{array}{c|c|c|c}
+Estado & a & b & c\\
+\hline
+A & A & B & A\\
+B & A & C & A\\
+C & D & D & D\\
+D & D & D & D
+\end{array}
+\]
+
+Los estados finales son $A$, $B$ y $C$, porque contienen
+al estado final $r$ del autómata original.
+
+\textbf{3. Minimización del autómata}
+
+Los estados $A$, $B$ y $C$ son finales, mientras que
+$D$ no es final.
+
+Además, se pueden distinguir entre sí:
+
+\begin{itemize}
+    \item $A$ y $B$ se distinguen con la cadena $ba$.
+    \item $B$ y $C$ se distinguen con la cadena $a$.
+    \item $A$ y $C$ se distinguen con la cadena $a$.
+\end{itemize}
+
+Por lo tanto, ningún estado se puede unir con otro.
+El autómata ya es mínimo y tiene cuatro estados.
+
+\textbf{4. Expresión regular}
+
+Para obtener la expresión regular, observamos que desde
+el estado $A$ podemos regresar al mismo estado mediante:
+
+\[
+a,\quad c,\quad b(a+c)
+\]
+\bigskip
+
+Estas transiciones se pueden repetir cualquier número
+de veces.
+\bigskip
+
+Al final, también podemos terminar en $A$, $B$ o $C$.
+Por eso, las opciones finales son:
+
+\[
+\varepsilon,\quad b,\quad bb
+\]
+\\
+Juntando ambas partes, obtenemos:
+
+\[
+\boxed{
+(a+c+b(a+c))^*(\varepsilon+b+bb)
+}
+\]
+\\
+Esta es la expresión regular que genera el mismo
+lenguaje que el autómata original.

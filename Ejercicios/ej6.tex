@@ -1,0 +1,76 @@
+\subsection*{a) Expresión regular: $10 + (0 + 11)^* 0^* 1$}
+
+\paragraph{1. Simplificación algebraica}
+En la segunda rama, cualquier cadena de ceros $0^*$ ya está incluida dentro de $(0 + 11)^*$ (basta elegir la opción $0$ repetidamente), por lo que $(0 + 11)^* 0^* \equiv (0 + 11)^*$. Construimos el AFN-$\varepsilon$ dividiendo dos caminos desde $q_0$: uno para reconocer $10$ y otro para $(0+11)^*0^*1$.
+
+\paragraph{2. Definición formal del $\text{AFN-}\varepsilon$}
+\[
+    M_a = (Q, \Sigma, \delta, q_0, F)
+\]
+\begin{itemize}
+    \item $Q = \{q_0, q_1, q_2, q_3, q_4, q_5, q_6, q_7\}$
+    \item $\Sigma = \{0, 1\}$
+    \item Estado inicial\ = \ $q_0$      
+    \item $F = \{q_3, q_7\}$
+\end{itemize}
+
+\paragraph{3. Tabla de transiciones ($\delta$)}
+\begin{center}
+\begin{tabular}{l c c c l}
+    \toprule
+    \textbf{Estado} & $\mathbf{0}$ & $\mathbf{1}$ & $\boldsymbol{\varepsilon}$ & \textbf{Función en la expresión} \\
+    \midrule
+    $\rightarrow q_0$ & $\emptyset$ & $\emptyset$ & $\{q_1, q_4\}$ & Operaciòn principal ($+$) \\
+    $q_1$ & $\emptyset$ & $\{q_2\}$ & $\emptyset$ & Lee el $1$ de $10$ \\
+    $q_2$ & $\{q_3\}$ & $\emptyset$ & $\emptyset$ & Lee el $0$ de $10$ \\
+    $*q_3$ & $\emptyset$ & $\emptyset$ & $\emptyset$ & Aceptación de $10$ \\
+    $q_4$ & $\{q_4\}$ & $\{q_5\}$ & $\{q_6\}$ & Ciclo $(0 + 11)^*$ \\
+    $q_5$ & $\emptyset$ & $\{q_4\}$ & $\emptyset$ & Segundo $1$ del bloque $11$ \\
+    $q_6$ & $\{q_6\}$ & $\{q_7\}$ & $\emptyset$ & Ciclo $0^*$ y lectura del $1$ final \\
+    $*q_7$ & $\emptyset$ & $\emptyset$ & $\emptyset$ & Aceptación de $(0 + 11)^* 0^* 1$ \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\bigskip
+
+\subsection*{b) Expresión regular: $01[((10)^* + 111)^* + 0]^* 1$}
+
+\paragraph{1. Simplificación algebraica}
+Aplicando repetidamente la identidad de cerradura de Kleene $(A^* + B)^* \equiv (A + B)^*$:
+\[
+    [((10)^* + 111)^* + 0]^* \equiv (10 + 111 + 0)^*
+\]
+La expresión completa se reduce a:
+\[
+    01(10 + 111 + 0)^* 1
+\]
+El autómata debe leer el prefijo $01$, entrar a un nodo central donde pueda iterar libremente cualquiera de los bloques $10$, $111$ o $0$, y finalmente leer un $1$ para aceptar.
+
+\paragraph{2. Definición formal del $\text{AFN-}\varepsilon$}
+\[
+    M_b = (Q, \Sigma, \delta, q_0, F)
+\]
+\begin{itemize}
+    \item $Q = \{q_0, q_1, q_2, q_3, q_4, q_5, q_6\}$
+    \item $\Sigma = \{0, 1\}$
+    \item Estado inicial \ = \ $q_0$
+    \item $F = \{q_6\}$
+\end{itemize}
+
+\paragraph{3. Tabla de transiciones ($\delta$)}
+\begin{center}
+\begin{tabular}{l c c l}
+    \toprule
+    \textbf{Estado} & $\mathbf{0}$ & $\mathbf{1}$ & \textbf{Función en la expresión} \\
+    \midrule
+    $\rightarrow q_0$ & $\{q_1\}$ & $\emptyset$ & Lee el $0$ inicial \\
+    $q_1$ & $\emptyset$ & $\{q_2\}$ & Lee el $1$ del prefijo $01$ \\
+    $q_2$ & $\{q_2\}$ & $\{q_3, q_4, q_6\}$ & Nodo central de $(10 + 111 + 0)^*$; cicla con $0$ \\
+    $q_3$ & $\{q_2\}$ & $\emptyset$ & Segundo símbolo de $10$ (regresa a $q_2$) \\
+    $q_4$ & $\emptyset$ & $\{q_5\}$ & Segundo $1$ de $111$ \\
+    $q_5$ & $\emptyset$ & $\{q_2\}$ & Tercer $1$ de $111$ (regresa a $q_2$) \\
+    $*q_6$ & $\emptyset$ & $\emptyset$ & Lee el $1$ final y acepta \\
+    \bottomrule
+\end{tabular}
+\end{center}
