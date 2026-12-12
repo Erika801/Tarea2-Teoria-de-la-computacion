@@ -1,0 +1,30 @@
+\textbf{a)}
+Para evitar que aparezca la subcadena $101$, la cadena puede iniciar con cualquier cantidad de ceros (incluyendo ninguno), lo que se representa con $0^*$.
+A partir del primer $1$, cada vez que aparezca un $1$ seguido de un $0$, ese $0$ no puede tener un $1$ inmediatamente después: o la cadena termina ahí mismo ($\lambda + 10$), o deben venir al menos dos ceros seguidos ($00^+$) para romper el patrón antes de que pueda volver a aparecer otro $1$. 
+Así, la expresión regular que describe el lenguaje es:
+\[
+0^* (1 + 100^+)^* (\lambda + 10)
+\]
+
+\begin{itemize}\itemsep0pt
+    \item $0^*$: Permite cualquier cantidad de ceros al inicio de la cadena (incluida la cadena vacía $\lambda$).
+    \item $(1 + 100^+)^*$: Genera el cuerpo de la cadena concatenando unos sueltos ($1$) o bloques donde todo $10$ va seguido de al menos otro cero ($100^+$, es decir, un $1$ seguido de al menos dos ceros), evitando que se forme $101$.
+    \item $(\lambda + 10)$: Permite que la cadena termine justo después de los bloques anteriores ($\lambda$) o finalice con un último par $10$ sin que haya otro símbolo después.
+\end{itemize}
+\textbf{Pruebas:} las cadenas $1001$ y $110$ sí se generan ($1001$ como $100$ seguido de $1$, y $110$ como $1$ seguido del $10$ final), mientras que $101$ y $1010$ no se pueden generar, porque el único lugar donde un $1$ puede ir seguido de un solo $0$ es el final de la cadena.
+
+
+\textbf{b)}
+Para que cualquier par de $0$'s adyacentes aparezcan antes de un par de $1$'s adyacentes, la cadena puede iniciar con cualquier combinación de ceros y unos en la que nunca haya dos unos seguidos ($0^*(10^+)^*$), permitiendo así que aparezcan pares de ceros adyacentes libremente.
+A partir de ahí, puede haber dos opciones: la cadena termina sin haber formado nunca un par $11$ ($(\lambda + 1)0^*$), o bien aparece el primer par $11$, momento a partir del cual ya no pueden volver a aparecer dos ceros seguidos: después de $11$ solo se permiten más unos o ceros aislados seguidos de al menos un uno ($11(1 + 01)^*(\lambda + 0)$).
+Así, la expresión regular que describe el lenguaje es:
+\[
+0^*(10^+)^*\big((\lambda + 1)0^* + 11(1 + 01)^*(\lambda + 0)\big)
+\]
+
+\begin{itemize}\itemsep0pt
+    \item $0^*(10^+)^*$: Genera la primera parte de la cadena donde se permiten pares de ceros adyacentes ($00$, $000$, etc.), pero ningún par de unos adyacentes.
+    \item $(\lambda + 1)0^*$: Cubre el caso en que la cadena nunca tiene un par $11$, permitiendo terminarla con un $1$ aislado (opcional) seguido de más ceros.
+    \item $11(1 + 01)^*(\lambda + 0)$: Cubre el caso en que aparece el primer par $11$; a partir de ahí solo permite concatenar unos ($1$) o ceros sueltos seguidos obligatoriamente de un $1$ ($01$), además de un posible $0$ al final (el $0$ final no necesita un $1$ después porque ya terminó la cadena), prohibiendo así cualquier par $00$ después del $11$.
+\end{itemize}
+\textbf{Pruebas:} las cadenas $00101101$ y $000$ sí se generan ($00101101$ tiene sus ceros adyacentes antes del $11$ y después solo ceros aislados; $000$ no contiene $11$), mientras que $1100$ y $01101001$ no se pueden generar, porque aparece un par $00$ después de haber aparecido un par $11$.

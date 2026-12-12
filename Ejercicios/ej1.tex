@@ -1,0 +1,58 @@
+
+\textbf{a)} Utilizando las siguientes definiciones:
+    \begin{itemize}
+        \item $L(a) = \{a\}$ para cualquier $a \in \Sigma$
+        \item $L(\alpha + \beta) = L(\alpha) \cup L(\beta)$
+        \item $L(\alpha^*) = (L(\alpha))^*$
+    \end{itemize}
+
+    \textbf{Por contraejemplo:}
+
+    Sea el alfabeto $\Sigma = \{u, w\}$, y tomando las expresiones regulares $\alpha = u$ y $\beta = w$, junto con la cadena $uw \in \Sigma^*$:
+
+    Desarrollamos ambos lados:
+    \begin{itemize}
+        \item $L((u + w)^*) = (L(u) \cup L(w))^* = (\{u\} \cup \{w\})^*$
+
+     Genera todas las cadenas finitas formadas por cualquier combinación de los símbolos $u$ y $w$; por lo tanto, $uw \in L((u + w)^*)$.
+
+        \item $L(u^* + w^*) = L(u^*) \cup L(w^*) = \{u\}^* \cup \{w\}^*$
+
+    Es la unión del conjunto de cadenas formadas exclusivamente por el símbolo $u$ con el conjunto de cadenas formadas exclusivamente por el símbolo $w$ (incluyendo la cadena vacía $\lambda$ en ambos). 
+    Como no permite mezclar ambos símbolos en una misma cadena, $uw \notin L(u^* + w^*)$.
+    \end{itemize}
+
+    Entonces:
+    \[
+        L((u + w)^*) \neq L(u^* + w^*)
+    \]
+    Por lo tanto, la igualdad es \textbf{falsa}.
+
+    \textbf{b} Utilizando las siguientes definiciones:
+    \begin{itemize}
+        \item $L(a) = \{a\}$ para cualquier $a \in \Sigma$
+        \item $L(\alpha + \beta) = L(\alpha) \cup L(\beta)$
+        \item $L(\alpha\beta) = L(\alpha)L(\beta)$
+        \item $L(\alpha^*) = (L(\alpha))^*$
+    \end{itemize}
+
+    \textbf{Por contraejemplo:}
+
+    Sea el alfabeto $\Sigma = \{u, w\}$, y tomando las expresiones regulares $\alpha = u$ y $\beta = w$, junto con la cadena $wu \in \Sigma^*$:
+
+    Desarrollamos ambos lados:
+    \begin{itemize}
+        \item $L(w(uw + w)^*u) = L(w)\big(L(uw) \cup L(w)\big)^* L(u) = \{w\}\big(\{uw\} \cup \{w\}\big)^*\{u\}$
+
+        Genera todas las cadenas que inician con el símbolo $w$, continúan con cualquier combinación (incluyendo la cadena vacía $\lambda$) de las subcadenas $uw$ y $w$, y terminan con el símbolo $u$; por lo tanto, tomando $\lambda$ en la cerradura obtenemos $w \cdot \lambda \cdot u = wu$, así que $wu \in L(w(uw + w)^*u)$.
+
+        \item $L(uu^*w(uu^*w)^*) = L(u)(L(u))^* L(w)\big(L(u)(L(u))^* L(w)\big)^* = \{u\}\{u\}^*\{w\}\big(\{u\}\{u\}^*\{w\}\big)^*$
+
+        Genera únicamente cadenas que comienzan con una o más repeticiones del símbolo $u$ seguidas de un $w$ (patrón que puede repetirse varias veces), por lo que toda cadena en este conjunto inicia obligatoriamente con $u$ y termina con $w$. Como $wu$ inicia con $w$, tenemos que $wu \notin L(uu^*w(uu^*w)^*)$.
+    \end{itemize}
+
+    Entonces:
+    \[
+        L(w(uw + w)^*u) \neq L(uu^*w(uu^*w)^*)
+    \]
+    Por lo tanto, la igualdad es \textbf{falsa}.
