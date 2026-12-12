@@ -1,0 +1,48 @@
+\begin{enumerate}
+    \item[a)] El conjunto de todas las cadenas en $\{0, 1\}^*$ tales que cualesquiera dos $0$'s están separados por una cadena de longitud $4i$ para alguna $i \ge 0$.
+    
+Se permiten cualesquiera dos ceros separados por una subcadena de longitud $4i$ (para algún $i \ge 0$).
+
+\begin{itemize}
+    \item Se aceptan cadenas con cero o un único $0$ (como $\epsilon$, $0$ o $1111$), pues no hay dos $0$'s que comparar.
+    \item También se permiten cadenas como $00$, $011110$, $10111101$.
+    \item La longitud de la cadena que separe a dos ceros ($0$) debe ser múltiplo de $4$, esa es la única condición.
+    \item Es necesario que la cadena que separe a dos $0$ sea múltiplo de $4$, por lo que nunca pueden haber tres o más $0$ en la cadena, pues no habría una distancia múltiplo de $4$ entre ellos.
+    \item Si $i = 1$, debe haber una cadena de longitud $4$ separando a dos ceros, por ejemplo: $011110$, $1011110$.
+\end{itemize}
+
+Y así sucesivamente se va aumentando el nivel de la longitud de la cadena que los separa, la longitud de dicha subcadena siempre debe ser múltiplo de $4$.
+
+Definimos el AFN $M = \langle Q, \Sigma, \delta, q_0, F \rangle$, donde:
+\begin{itemize}
+    \item $Q = \{q_0, q_1, q_2, q_3, q_4, q_5, q_6\}$
+    \item $\Sigma = \{0, 1\}$
+    \item Estado inicial: $q_0$
+    \item Estados finales: $F = \{q_0, q_1, q_6\}$
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.5\textwidth]{recursos/Automata.jpeg}
+\end{center}
+
+    \item[b)] El conjunto de todas las cadenas en $\{0, 1\}^*$ tal que el décimo símbolo de derecha a izquierda es $1$.
+    
+Definimos el AFN $M_1 = \langle Q', \Sigma, \delta', q_0, F' \rangle$, donde:
+\begin{itemize}
+    \item $Q' = \{q_0, q_1, q_2, q_3, q_4, q_5, q_6, q_7, q_8, q_9, q_{10}\}$
+    \item $\Sigma = \{0, 1\}$
+    \item Estado inicial: $q_0$
+    \item Estados finales: $F' = \{q_{10}\}$
+\end{itemize}
+
+\begin{itemize}
+    \item La cadena debe tener al menos 10 símbolos, pues se necesita un $1$ que esté exactamente a 9 posiciones antes del final para que sea el décimo contando de derecha a izquierda. Por eso, cadenas más cortas como $\epsilon$, $1$ o $101010101$ se rechazan de inmediato.
+    \item El autómata usa el no determinismo en $q_0$: al leer un $1$, explora caminos en paralelo quedándose en $q_0$ (por si vienen más símbolos después) o pasando a $q_1$ apostando a que ese $1$ ya es el décimo desde el final. Antes de ese $1$ puede haber cualquier combinación de ceros y unos ($\{0, 1\}^*$).
+    \item Una vez que pasa a $q_1$, el autómata avanza consumiendo exactamente 9 símbolos más (sean $0$ o $1$) hasta llegar a $q_{10}$. Si sobran símbolos después de llegar a $q_{10}$, esa rama se bloquea ($\emptyset$), asegurando que el $1$ sí estaba en la décima posición.
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.5\textwidth]{recursos/atoma2.jpeg}
+\end{center}
+
+\end{enumerate}
